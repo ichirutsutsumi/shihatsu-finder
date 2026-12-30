@@ -34,5 +34,8 @@ export function serviceNow(now: Date): { day: ServiceDay; minutes: number } {
     minutes += 24 * 60
   }
   const w = date.getDay()
-  return { day: w === 0 || w === 6 ? 'holiday' : 'weekday', minutes }
+  const md = (date.getMonth() + 1) * 100 + date.getDate()
+  // 年末年始（12/30〜1/3）は土休日ダイヤ。祝日は手で切り替える
+  const yearEnd = md >= 1230 || md <= 103
+  return { day: w === 0 || w === 6 || yearEnd ? 'holiday' : 'weekday', minutes }
 }

@@ -87,7 +87,10 @@ describe('時刻', () => {
     expect(toDisplay(24 * 60 + 16)).toBe('0:16')
   })
   it('深夜は前日の運行日として扱う', () => {
-    expect(serviceNow(new Date(2026, 11, 30, 10, 5))).toEqual({ day: 'weekday', minutes: 605 })
+    expect(serviceNow(new Date(2026, 11, 29, 10, 5))).toEqual({ day: 'weekday', minutes: 605 })
+    expect(serviceNow(new Date(2026, 11, 30, 10, 5)).day).toBe('holiday')
+    expect(serviceNow(new Date(2027, 0, 4, 1, 0)).day).toBe('holiday')
+    expect(serviceNow(new Date(2027, 0, 4, 9, 0)).day).toBe('weekday')
     // 2026-12-28 は月曜。0:10 はまだ日曜の運行
     expect(serviceNow(new Date(2026, 11, 28, 0, 10))).toEqual({ day: 'holiday', minutes: 1450 })
   })
