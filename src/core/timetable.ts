@@ -79,5 +79,7 @@ export function parseTimetable(json: string): Timetable {
       }),
     }
   })
-  return { timetableVersion: raw.timetableVersion, isSample: raw.isSample, trains }
+  const data: Timetable = { timetableVersion: raw.timetableVersion, isSample: raw.isSample, trains }
+  if (str(raw.coverage)) data.coverage = raw.coverage
+  return data
 }

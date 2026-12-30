@@ -17,6 +17,7 @@ export function createSearchView(line: Line, getData: () => Timetable, choice: C
   // 手で切り替えるまでは、日付から判定した曜日に従う
   let manualDay: ServiceDay | null = null
   const controls = h('section', { className: 'controls', 'aria-label': '条件' })
+  const coverage = h('p', { className: 'coverage', role: 'note' })
   const results = h('section', { className: 'results', 'aria-live': 'polite' })
   const stationOptions = line.stations.map((s): [string, string] => [s, s])
 
@@ -121,9 +122,13 @@ export function createSearchView(line: Line, getData: () => Timetable, choice: C
     const data = getData()
     const candidates = originCandidates(line, choice.from, choice.to)
     if (candidates.length === 0) {
+      coverage.hidden = true
       results.replaceChildren(h('p', { className: 'empty' }, '乗る駅と降りる駅が同じです。別の駅を選んでください。'))
       return
     }
+    const limited = data.coverage !== undefined && choice.from !== data.coverage && choice.to !== data.coverage
+    coverage.hidden = !limited
+    coverage.textContent = limited ? `このデータは${data.coverage}に停まる電車だけです。この区間には、ほかの電車もあります。` : ''
     const now = serviceNow(new Date())
     const after =
       choice.afterMode === 'all' ? null : choice.afterMode === 'now' ? now.minutes : parseTime(choice.afterTime)
@@ -160,5 +165,5 @@ export function createSearchView(line: Line, getData: () => Timetable, choice: C
   setInterval(renderResults, 60_000)
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh() })
 
-  return { el: h('div', {}, controls, results), refresh }
+  return { el: h('div', {}, controls, coverage, results), refresh }
 }

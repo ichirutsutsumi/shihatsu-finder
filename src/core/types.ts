@@ -23,5 +23,7 @@ export interface Train {
 export interface Timetable {
   timetableVersion: string
   isSample: boolean
+  /** この駅に停まる電車しか入っていないデータなら、その駅名 */
+  coverage?: string
   trains: Train[]
 }

@@ -105,6 +105,8 @@ describe('データの編集と読み込み', () => {
   })
   it('書き出したものをそのまま読める', () => {
     expect(parseTimetable(JSON.stringify(sample))).toEqual(sample)
+    const partial = { ...data, coverage: '守山' }
+    expect(parseTimetable(JSON.stringify(partial))).toEqual(partial)
   })
   it('壊れたデータは理由つきで断る', () => {
     expect(() => parseTimetable('{')).toThrow('JSON')
